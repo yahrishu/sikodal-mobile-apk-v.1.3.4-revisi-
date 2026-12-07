@@ -1,0 +1,133 @@
+SIKODAL MOBILE v1.3.4 — INFO KARTU DASHBOARD + PENGENALAN NERONA AI
+=============================================
+- Beranda: tombol "Info" di banner NERONA AI → penjelasan singkat + kepanjangan
+  NERONA (Nomenclature Engine Recognition of NATO Approved Item Name).
+- Dashboard NCAGE, NSN, PSCN, Katalog: kata "unik" dihapus dari semua kartu.
+- Setiap kartu angka punya tombol (i) → penjelasan angka itu apa dan diambil dari mana.
+- Katalog: kartu "NSN tercatat" + grafik baru "Asal NSN di data katalog" yang
+  menjelaskan selisih dengan Total NSN di dashboard NSN (ada di tabel NSN45 /
+  NSN Indonesia belum di NSN45 / NSN negara lain / bukan NSN 13 digit), plus grafik
+  "NSN negara lain menurut kode NCB".
+- NERONA: halaman pengenalan dulu (kepanjangan, penjelasan, fitur, cara pakai,
+  contoh pertanyaan), baru masuk percakapan lewat tombol "Mulai bertanya".
+  Tombol (i) di atas percakapan untuk kembali ke halaman pengenalan.
+
+WAJIB sebelum memakai APK v1.3.4: ganti api_mobile.php di server
+(C:\xampp\htdocs\sikodal-web\master\) dan isi folder C:\xampp\htdocs\sikodal-web\mobile\
+dengan versi dari paket SIKODAL_Mobile_Server_v1.3.4.zip.
+Untuk build APK: ganti isi folder www di repo GitHub (5 file: app.js, app.css,
+index.html, sw.js, manifest.webmanifest) lalu jalankan Actions seperti biasa.
+
+
+SIKODAL MOBILE v1.3.3 — DASHBOARD BERFILTER (seperti halaman Data NCAGE sikodal-web)
+=============================================
+- Setiap dashboard (NCAGE, NSN, PSCN, Katalog) punya panel "Filter data".
+  Semua angka, grafik, dan daftar data langsung mengikuti filter.
+- NCAGE: tanggal acuan, status masa berlaku, NCAGESD, TOEC, provinsi, kota (ikut provinsi),
+  ditetapkan dari/sampai. Perhitungan masa berlaku sama persis dengan data_ncage.php
+  (5 tahun sejak Date_Last_Change_International, "segera habis" <= 90 hari).
+- NSN / PSCN: ditetapkan dari/sampai, grup (FSG), kelas (FSC, ikut grup), NCAGE pabrikan, nama item.
+- Katalog Materiil: tanggal kontrak dari/sampai, UO pengguna, jenis pengadaan, komoditi,
+  negara asal, ketua tim, penyedia.
+- Kartu status NCAGE bisa diketuk (Aktif / Habis <= 90 hari / Kadaluwarsa / Tanggal tidak valid).
+- Bar grafik & legenda donat bisa diketuk -> otomatis jadi filter (mis. ketuk "JAWA BARAT").
+- Filter aktif tampil sebagai chip; ketuk x untuk menghapus.
+- Bagian baru "Data sesuai filter": daftar data hasil filter + muat lebih banyak.
+
+WAJIB sebelum memakai APK v1.3.3: ganti api_mobile.php di server
+(C:\xampp\htdocs\sikodal-web\master\) dengan versi dari paket SIKODAL_Mobile_Server_v1.3.3.zip,
+dan ganti isi folder C:\xampp\htdocs\sikodal-web\mobile\.
+Untuk build APK: cukup ganti isi folder www di repo GitHub (5 file: app.js, app.css,
+index.html, sw.js, manifest.webmanifest) lalu jalankan Actions seperti biasa.
+
+
+SIKODAL MOBILE v1.3.2 — TANPA LOGIN + DASHBOARD + MENU TOMBOL DI ATAS
+=============================================
+- Layar login DIHAPUS. Aplikasi langsung terbuka di Beranda.
+- Menu utama di ATAS layar: Beranda · Dashboard · Cari · Nama Baku · NERONA.
+- Dashboard NCAGE, NSN, PSCN, dan Katalog Materiil: angka utama + grafik
+  (status masa berlaku, per tahun, provinsi/kota, FSG/FSC, pabrikan, UO pengguna,
+  penyedia, dst.). Bar grafik bisa diketuk → langsung ke hasil pencarian.
+- NERONA tetap jalan tanpa login: aplikasi otomatis meminta "token tamu"
+  (akun `mobile_tamu` dibuat otomatis di tabel user, password acak).
+- Dokumen NAS disembunyikan untuk pengguna tanpa login (bisa dibuka lagi:
+  AM_NAS_PUBLIK = true di api_mobile.php).
+- Pengaturan server (APK) pindah ke ikon gerigi di Beranda → Tentang & Pengaturan.
+
+WAJIB sebelum memakai APK v1.3: ganti api_mobile.php di server
+(C:\xampp\htdocs\sikodal-web\master\) dengan versi dari paket SIKODAL_Mobile_Server_v1.3.0.zip,
+dan ganti isi folder C:\xampp\htdocs\sikodal-web\mobile\.
+Kembali ke mode wajib login: ubah AM_TANPA_LOGIN = false di api_mobile.php.
+
+
+SIKODAL MOBILE v1.2 — YANG BARU
+===============================
+- Label: NCAGE (Entitas Nasional), NSN · Nomor Sediaan Nasional, PSCN / NSN Sementara.
+- NCAGE: tombol "Dokumen NAS" di detail entitas → jelajah folder NCAGE di NAS,
+  berkas dibuka lewat tautan sekali pakai (berlaku 10 menit).
+- Pencarian Nama Baku lengkap: cari item name per kata utuh + filter lanjutan
+  (INC, FSG/FSC, definisi, uraian singkat, status, FIIG, tipe nama), detail INC
+  dengan FSG/FSC (termasuk / tidak termasuk / catatan), Grup & Kelas, dan Kolokial.
+- Katalog Materiil (tabel harwat / Data IOS): cari & detail per kelompok
+  (materiil, kontrak, pengguna, kodifikasi, kegiatan) + tautan ke NSN, nama baku, NCAGE.
+
+WAJIB sebelum memakai APK v1.2: ganti api_mobile.php di server
+(C:\xampp\htdocs\sikodal-web\master\) dengan versi dari paket SIKODAL_Mobile_Server_v1.2.zip.
+Tabel mobile_nas_tiket dibuat otomatis saat dokumen NAS pertama kali dibuka.
+
+
+SIKODAL MOBILE — MEMBUAT APK ANDROID
+====================================
+
+APK ini berisi aplikasi SIKODAL Mobile yang terhubung ke server kantor:
+    http://192.168.113.9/sikodal-web/master/
+Aplikasi hanya bisa dipakai saat HP tersambung WI-FI KANTOR (atau VPN kantor).
+Alamat server bisa diganti di layar login → "Pengaturan server" → Tes koneksi.
+
+Sebelum build: pastikan file server dari paket SIKODAL_Mobile.zip sudah dipasang
+(api_mobile.php, mobile_auth.php, api_ai_namabaku.php di sikodal-web/master).
+
+
+CARA 1 — BUILD OTOMATIS DI GITHUB (disarankan, tidak perlu install apa pun)
+--------------------------------------------------------------------------
+1. Login ke github.com (akun yahrishu) → tombol "+" → New repository
+   Nama: sikodal-mobile-apk   →  pilih PRIVATE (wajib, karena berisi kunci tanda tangan)
+   → Create repository.
+2. Di halaman repo baru, klik "uploading an existing file".
+   Ekstrak ZIP ini, lalu seret SEMUA ISI folder sikodal-mobile-apk
+   (termasuk folder .github, assets, signing, www) ke halaman upload → Commit changes.
+   Catatan: kalau folder .github tidak ikut terupload, buat manual:
+   Add file → Create new file → nama: .github/workflows/build-apk.yml
+   → tempel isi file build-apk.yml dari ZIP → Commit.
+3. Buka tab "Actions". Build berjalan otomatis (± 5–8 menit).
+   Kalau tidak jalan sendiri: pilih "Build APK SIKODAL Mobile" → Run workflow.
+4. Setelah centang hijau, klik run tersebut → bagian "Artifacts" →
+   unduh "SIKODAL-Mobile-APK" (berisi SIKODAL-Mobile.apk).
+5. Kirim file .apk ke HP (WhatsApp / kabel / Drive) → buka → izinkan
+   "Instal dari sumber tidak dikenal" → Instal.
+
+Memperbarui aplikasi: ganti file di folder www (salin dari folder mobile/ di server,
+TANPA baris Google Fonts di index.html), upload lagi ke repo → APK baru otomatis
+dibuat dengan nomor versi lebih tinggi, dan bisa langsung diinstal menimpa yang lama.
+
+
+CARA 2 — BUILD DI PC SENDIRI (Android Studio)
+--------------------------------------------
+Perlu: Node.js 20+, Android Studio (sudah termasuk Java & Android SDK), internet.
+1. Ekstrak ZIP, buka Command Prompt di folder sikodal-mobile-apk:
+       npm install
+       npm run siapkan
+2. Buka android\app\src\main\AndroidManifest.xml, pada tag <application tambahkan:
+       android:usesCleartextTraffic="true"
+3. npm run buka   → Android Studio terbuka →
+   menu Build → Generate Signed App Bundle / APK → APK →
+   pakai signing\sikodal.keystore (alias dan password ada di signing\keystore.properties).
+
+
+PENTING
+-------
+- File signing\sikodal.keystore + password di keystore.properties WAJIB disimpan.
+  Tanpa itu, versi APK berikutnya tidak bisa diinstal menimpa versi lama.
+- Repo GitHub harus PRIVATE.
+- iPhone tidak bisa memasang APK. Pengguna iPhone membuka
+  http://192.168.113.9/sikodal-web/mobile/ di Safari → Bagikan → Tambah ke Layar Utama.

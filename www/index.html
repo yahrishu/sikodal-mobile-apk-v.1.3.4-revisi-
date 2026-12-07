@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SIKODAL Mobile</title>
+  <meta name="description" content="SIKODAL Mobile — data kodifikasi NCAGE (Entitas Nasional), NSN, PSCN / NSN Sementara, dashboard statistik, Pencarian Nama Baku, Katalog Materiil, dan asisten NERONA AI. Puskod Baloghan Kemhan RI.">
+  <meta name="theme-color" content="#7a0f1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SIKODAL">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-96.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css?v=1.3.4">
+</head>
+<body>
+  <nav class="tabbar" id="tabbar" hidden>
+    <a href="#/beranda" data-tab="beranda"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></a>
+    <a href="#/dasbor" data-tab="dasbor"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Dashboard</span></a>
+    <a href="#/cari/ncage" data-tab="cari"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><span>Cari</span></a>
+    <a href="#/namabaku" data-tab="namabaku"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 1 2-2h13v2"/><path d="M9 7h6"/></svg><span>Nama Baku</span></a>
+    <a href="#/nerona" data-tab="nerona" class="tab-ai"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg><span>NERONA</span></a>
+  </nav>
+  <div id="app">
+    <div class="splash"><img src="icons/logo.png" alt=""><b>SIKODAL</b><small>Memuat…</small></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=1.3.4"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "SIKODAL Mobile — Puskod Baloghan Kemhan RI",
+  "short_name": "SIKODAL",
+  "description": "Data kodifikasi NCAGE (Entitas Nasional), NSN, PSCN / NSN Sementara, Pencarian Nama Baku, Katalog Materiil, dan asisten NERONA AI.",
+  "lang": "id",
+  "start_url": "./#/beranda",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4c0811",
+  "theme_color": "#7a0f1a",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Dashboard", "url": "./#/dasbor", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Cari NCAGE", "url": "./#/cari/ncage", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Cari NSN", "url": "./#/cari/nsn", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Pencarian Nama Baku", "url": "./#/namabaku", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Tanya NERONA", "url": "./#/nerona", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] }
+  ]
+}

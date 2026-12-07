@@ -1,0 +1,13 @@
+{
+  "appId": "id.go.kemhan.puskod.sikodal",
+  "appName": "SIKODAL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#4c0811"
+  }
+}
